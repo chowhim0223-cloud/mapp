@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>無障礙導航 | Accessible Navigation HK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: var(--light);
+        }
+
+        .nav-links a.active {
+            color: var(--white);
+            background: var(--primary);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-title {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-content {
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--white);
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Tutorial Steps */
+        .tutorial-steps {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .step {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .step-image {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 1rem;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+        }
+
+        /* Facility Items */
+        .facility-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .facility-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .facility-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .facility-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-working {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-broken {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .facility-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .comment-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .comment {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .comment-date {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Forum */
+        .forum-post {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .forum-post:hover {
+            transform: translateX(5px);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .post-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border);
+            background: var(--white);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Search */
+        .search-box {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .step {
+                flex-direction: column;
+            }
+
+            .facility-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .badge-elevator { background: #fef3c7; color: #92400e; }
+        .badge-ramp { background: #dbeafe; color: #1e40af; }
+        .badge-stairs { background: #f3e8ff; color: #6b21a8; }
+        .badge-lift { background: #fce7f3; color: #9f1239; }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid var(--light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+    </style>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                ♿ 無障礙導航 HK
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link active" onclick="showSection('home')">首頁 Home</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('tutorial')">教學 Tutorial</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('facilities')">設施 Facilities</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('submit')">提交 Submit</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('forum')">論壇 Forum</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>♿ 無障礙導航系統</h1>
+                <p>Accessible Navigation for Hong Kong</p>
+                <p>為輪椅使用者及行動不便人士提供智能導航，發現無障礙設施，分享實用資訊</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('tutorial')">開始使用 Get Started</button>
+                    <button class="btn btn-secondary" onclick="showSection('facilities')">瀏覽設施 Browse Facilities</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalFacilities">0</div>
+                    <div class="stat-label">無障礙設施 Facilities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalComments">0</div>
+                    <div class="stat-label">用戶評論 Comments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalPosts">0</div>
+                    <div class="stat-label">論壇帖子 Forum Posts</div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>智能路線規劃</h3>
+                    <p>自動計算最適合的無障礙路線，避開損壞設施，途經指定地點</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>實時定位導航</h3>
+                    <p>GPS定位跟蹤，語音導航提示，距離提醒功能</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔊</div>
+                    <h3>語音導航</h3>
+                    <p>廣東話語音提示，適合視障人士使用</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>社區分享</h3>
+                    <p>提交設施資訊，評論使用體驗，幫助其他用戶</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛗</div>
+                    <h3>設施資訊</h3>
+                    <p>電梯、斜路、樓梯等無障礙設施的詳細資訊</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚠️</div>
+                    <h3>狀態更新</h3>
+                    <p>即時���新設施運作狀況，避開故障設施</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutorial Section -->
+        <section id="tutorial">
+            <div class="card">
+                <h2 class="card-title">📚 使用教學 | App Tutorial</h2>
+                <div class="card-content">
+                    <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+                        跟隨以下步驟，快速掌握無障礙導航 App 的使用方法 |
+                        Follow these steps to quickly learn how to use the Accessible Navigation App
+                    </p>
+                </div>
+            </div>
+
+            <div class="tutorial-steps" id="tutorialSteps">
+                <!-- Steps will be dynamically loaded -->
+            </div>
+        </section>
+
+        <!-- Facilities Section -->
+        <section id="facilities">
+            <div class="card">
+                <h2 class="card-title">🛗 無障礙設施資料庫 | Accessibility Facilities</h2>
+
+                <div class="search-box">
+                    <input type="text" id="facilitySearch" placeholder="搜尋設施... Search facilities..."
+                           onkeyup="filterFacilities()">
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterByType('all')">全部 All</button>
+                    <button class="filter-btn" onclick="filterByType('elevator')">🛗 電梯 Elevator</button>
+                    <button class="filter-btn" onclick="filterByType('ramp')">⬆️ 斜路 Ramp</button>
+                    <button class="filter-btn" onclick="filterByType('stairs')">🪜 樓梯 Stairs</button>
+                    <button class="filter-btn" onclick="filterByType('lift')">🚡 升降機 Lift</button>
+                    <button class="filter-btn" onclick="filterByStatus('working')">✅ 運作中 Working</button>
+                    <button class="filter-btn" onclick="filterByStatus('broken')">🚫 故障 Broken</button>
+                </div>
+            </div>
+
+            <div id="facilitiesList">
+                <!-- Facilities will be dynamically loaded -->
+            </div>
+        </section>
+
+        <!-- Submit Section -->
+        <section id="submit">
+            <div class="card">
+                <h2 class="card-title">📝 提交新設施 | Submit New Facility</h2>
+
+                <div class="success-message" id="submitSuccess">
+                    ✅ 設施已成功提交！感謝您的貢獻。| Facility submitted successfully! Thank you for your contribution.
+                </div>
+
+                <form id="facilityForm" onsubmit="submitFacility(event)">
+                    <div class="form-group">
+                        <label>設施名稱 | Facility Name *</label>
+                        <input type="text" name="name" required
+                               placeholder="例如：屯門時代廣場電梯">
+                    </div>
+
+                    <div class="form-group">
+                        <label>設施類型 | Facility Type *</label>
+                        <select name="type" required>
+                            <option value="">選擇類型 | Select type</option>
+                            <option value="elevator">🛗 電梯 Elevator</option>
+                            <option value="ramp">⬆️ 斜路 Ramp</option>
+                            <option value="stairs">🪜 樓梯 Stairs</option>
+                            <option value="lift">🚡 升降機 Lift</option>
+                            <option value="skybridge">🌉 天橋 Skybridge</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>地址 | Address *</label>
+                        <input type="text" name="address" required
+                               placeholder="例如：屯門屯喜路2號">
+                    </div>
+
+                    <div class="form-group">
+                        <label>經度 Longitude *</label>
+                        <input type="number" name="longitude" step="0.000001" required
+                               placeholder="114.109">
+                    </div>
+
+                    <div class="form-group">
+                        <label>緯度 Latitude *</label>
+                        <input type="number" name="latitude" step="0.000001" required
+                               placeholder="22.396">
+                    </div>
+
+                    <div class="form-group">
+                        <label>運作狀態 | Status *</label>
+                        <select name="status" required>
+                            <option value="working">✅ 正常運作 Working</option>
+                            <option value="broken">🚫 故障 Broken</option>
+                            <option value="maintenance">🔧 維修中 Under Maintenance</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>詳細描述 | Detailed Description</label>
+                        <textarea name="description"
+                                  placeholder="例如：闊1.05米以上，兩旁有扶手，斜度不超過1:12"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>提交者姓名 | Your Name (Optional)</label>
+                        <input type="text" name="submitter"
+                               placeholder="匿名 Anonymous">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">提交設施 Submit Facility</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Forum Section -->
+        <section id="forum">
+            <div class="card">
+                <h2 class="card-title">💬 公開討論區 | Public Forum</h2>
+
+                <button class="btn btn-primary" onclick="showNewPostForm()" style="margin-bottom: 1rem;">
+                    ➕ 發表新帖 New Post
+                </button>
+
+                <div id="newPostForm" style="display: none; margin-bottom: 2rem;">
+                    <div class="card">
+                        <form onsubmit="submitForumPost(event)">
+                            <div class="form-group">
+                                <label>標題 | Title *</label>
+                                <input type="text" name="title" required
+                                       placeholder="請輸入帖子標題...">
+                            </div>
+
+                            <div class="form-group">
+                                <label>分類 | Category *</label>
+                                <select name="category" required>
+                                    <option value="general">一般討論 General</option>
+                                    <option value="question">問題 Question</option>
+                                    <option value="suggestion">建議 Suggestion</option>
+                                    <option value="report">報告 Report</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>內容 | Content *</label>
+                                <textarea name="content" required
+                                          placeholder="請輸入帖子內容..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>發表者 | Author (Optional)</label>
+                                <input type="text" name="author"
+                                       placeholder="匿名 Anonymous">
+                            </div>
+
+                            <button type="submit" class="btn btn-success">發表 Post</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideNewPostForm()">取消 Cancel</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterForumByCategory('all')">全部 All</button>
+                    <button class="filter-btn" onclick="filterForumByCategory('general')">一般討論</button>
+                    <button class="filter-btn" onclick="filterForumByCategory('question')">問題</button>
+                    <button class="filter-btn" onclick="filterForumByCategory('suggestion')">建議</button>
+                    <button class="filter-btn" onclick="filterForumByCategory('report')">報告</button>
+                </div>
+            </div>
+
+            <div id="forumPosts">
+                <!-- Forum posts will be dynamically loaded -->
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // ============================================
+        // FIREBASE CONFIGURATION
+        // ============================================
+        // TODO: Replace with your Firebase config from Firebase Console
+        const firebaseConfig = {
+  apiKey: "AIzaSyDSZKBr1hV2I6AO29k0qYePvOlMvqZJDuY",
+  authDomain: "access5yee.firebaseapp.com",
+  projectId: "access5yee",
+  storageBucket: "access5yee.firebasestorage.app",
+  messagingSenderId: "984367968864",
+  appId: "1:984367968864:web:2f07bed3145e75b0e24905",
+  measurementId: "G-M7Q1PGJ2NS"
+};
+
+        // Initialize Firebase
+        let db;
+        let firebaseInitialized = false;
+
+        try {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+            firebaseInitialized = true;
+            console.log("✅ Firebase initialized successfully!");
+        } catch (error) {
+            console.error("❌ Firebase initialization error:", error);
+            console.log("⚠️ Running in demo mode without database persistence");
+        }
+
+        // Local cache for data
+        let facilities = [];
+        let forumPosts = [];
+        let currentFilter = 'all';
+        let currentForumFilter = 'all';
+
+        // Sample data for initialization
+        const sampleFacilities = [
+            {
+                name: "愛定商場HANDS-1樓往上電梯",
+                type: "elevator",
+                address: "屯門愛定邨",
+                longitude: 113.97579621946632,
+                latitude: 22.38707785101332,
+                status: "broken",
+                description: "1樓往上電梯，故障截至19.11.2025",
+                submitter: "系統管理員",
+                date: new Date().toISOString(),
+                comments: [
+                    { author: "用戶A", text: "已經壞了一個星期了", date: new Date().toISOString() }
+                ]
+            },
+            {
+                name: "屯門時代廣場-2樓往下電梯",
+                type: "elevator",
+                address: "屯門時代廣場",
+                longitude: 113.975707,
+                latitude: 22.392174,
+                status: "working",
+                description: "正常運作，截至19.11.2025",
+                submitter: "系統管理員",
+                date: new Date().toISOString(),
+                comments: []
+            },
+            {
+                name: "屯門連接翠寧花園及兆麟苑近海珠路-天橋",
+                type: "skybridge",
+                address: "屯門海珠路",
+                longitude: 113.974932,
+                latitude: 22.384129,
+                status: "working",
+                description: "闊1.05米以上斜路，兩段斜路之間有平台，兩旁有欄杆和���狀金屬扶手",
+                submitter: "系統管理員",
+                date: new Date().toISOString(),
+                comments: []
+            }
+        ];
+
+        const sampleForumPosts = [
+            {
+                title: "歡迎使用無障礙導航論壇！",
+                category: "general",
+                content: "大家好！這是一個為輪椅使用者和行動不便人士設立的討論區。歡迎分享你的經驗和建議！",
+                author: "管理員",
+                date: new Date().toISOString(),
+                replies: 5,
+                views: 128
+            },
+            {
+                title: "屯門區哪裡有無障礙洗手間？",
+                category: "question",
+                content: "請問屯門區有哪些地方有無障礙洗手間？謝謝！",
+                author: "用戶B",
+                date: new Date(Date.now() - 86400000).toISOString(),
+                replies: 3,
+                views: 45
+            }
+        ];
+
+        // Initialize Firebase data or use sample data
+        async function initializeData() {
+            if (!firebaseInitialized) {
+                // Demo mode - use local data
+                facilities = sampleFacilities.map((f, i) => ({ id: i + 1, ...f }));
+                forumPosts = sampleForumPosts.map((p, i) => ({ id: i + 1, ...p }));
+                return;
+            }
+
+            try {
+                // Check if database is empty and seed with sample data
+                const facilitiesSnapshot = await db.collection('facilities').get();
+                if (facilitiesSnapshot.empty) {
+                    console.log("Database empty, seeding with sample data...");
+                    for (const facility of sampleFacilities) {
+                        await db.collection('facilities').add(facility);
+                    }
+                }
+
+                const postsSnapshot = await db.collection('forumPosts').get();
+                if (postsSnapshot.empty) {
+                    for (const post of sampleForumPosts) {
+                        await db.collection('forumPosts').add(post);
+                    }
+                }
+
+                // Set up real-time listeners
+                setupFirebaseListeners();
+            } catch (error) {
+                console.error("Error initializing data:", error);
+            }
+        }
+
+        // Setup real-time listeners for Firebase
+        function setupFirebaseListeners() {
+            // Listen for facilities changes
+            db.collection('facilities').onSnapshot((snapshot) => {
+                facilities = [];
+                snapshot.forEach((doc) => {
+                    facilities.push({ id: doc.id, ...doc.data() });
+                });
+                // Refresh UI if on facilities section
+                if (document.getElementById('facilities').classList.contains('active')) {
+                    renderFacilities();
+                }
+                updateStats();
+            });
+
+            // Listen for forum posts changes
+            db.collection('forumPosts').orderBy('date', 'desc').onSnapshot((snapshot) => {
+                forumPosts = [];
+                snapshot.forEach((doc) => {
+                    forumPosts.push({ id: doc.id, ...doc.data() });
+                });
+                // Refresh UI if on forum section
+                if (document.getElementById('forum').classList.contains('active')) {
+                    renderForumPosts();
+                }
+                updateStats();
+            });
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Close mobile menu
+            document.getElementById('navLinks').classList.remove('active');
+
+            // Load section content
+            if (sectionId === 'tutorial') loadTutorial();
+            if (sectionId === 'facilities') loadFacilities();
+            if (sectionId === 'forum') loadForumPosts();
+            if (sectionId === 'home') updateStats();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Tutorial
+        function loadTutorial() {
+            const steps = [
+                {
+                    number: 1,
+                    title: "下載並安裝應用程式",
+                    content: "從 Google Play Store 下載「無障礙導航 HK」應用程式。首次啟動時，請授予位置權限。",
+                    details: "First Download | 首先下載應用程式並授予必要權限"
+                },
+                {
+                    number: 2,
+                    title: "設定目的地",
+                    content: "在地圖上長按任何位置，即可設定紫色目的地標記。系統會自動計算藍色主要路線，顯示距離和預計時間。",
+                    details: "Long Press to Set Destination | 長按設定目的地"
+                },
+                {
+                    number: 3,
+                    title: "避開障礙物",
+                    content: "如果藍色路線上有障礙（如故障電梯），再次長按該位置設定橙色標記。如果橙色點在藍色路線上（100米內），系統會創建紅色避開路線。",
+                    details: "Avoid Obstacles | 避開障礙點"
+                },
+                {
+                    number: 4,
+                    title: "添加途經點",
+                    content: "如果想經過某個地點（如商店），在離藍色路線較遠的地方長按設定橙色標記。系統會創建綠色途經路線。",
+                    details: "Add Waypoints | 添加途經點"
+                },
+                {
+                    number: 5,
+                    title: "查看設施資訊",
+                    content: "點擊地圖上的設施標記（電梯、斜路等），查看詳細資訊。綠色表示正常運作，紅色表示故障。可選擇導航到該設施。",
+                    details: "View Facility Info | 查看設施資訊"
+                },
+                {
+                    number: 6,
+                    title: "使用控制按鈕",
+                    content: "右側有5個控制按鈕：📍 我的位置、🗑️ 清除路線、🔄 重置全部、🔊 語音開關、❓ 幫助",
+                    details: "Control Buttons | 使用控制按鈕"
+                },
+                {
+                    number: 7,
+                    title: "語音導航",
+                    content: "應用程式會使用廣東話語音提示。當您接近目的地時，會在100米和50米處發出提醒。",
+                    details: "Voice Navigation | 語音導航提示"
+                },
+                {
+                    number: 8,
+                    title: "路線比較",
+                    content: "頂部面板會顯示所有路線的距離和時間。比較藍色主路線和紅色/綠色替代路線，選擇最適合的路線。",
+                    details: "Compare Routes | 比較不同路線"
+                }
+            ];
+
+            const container = document.getElementById('tutorialSteps');
+            container.innerHTML = steps.map(step => `
+                <div class="step">
+                    <div class="step-number">${step.number}</div>
+                    <div class="step-content">
+                        <h3>${step.title}</h3>
+                        <p>${step.content}</p>
+                        <p style="color: #6b7280; margin-top: 0.5rem;"><em>${step.details}</em></p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Facilities
+        function loadFacilities() {
+            renderFacilities();
+        }
+
+        function renderFacilities() {
+            const container = document.getElementById('facilitiesList');
+            let filteredFacilities = facilities;
+
+            // Apply search filter
+            const searchTerm = document.getElementById('facilitySearch')?.value?.toLowerCase() || '';
+            if (searchTerm) {
+                filteredFacilities = filteredFacilities.filter(f =>
+                    f.name.toLowerCase().includes(searchTerm) ||
+                    f.address.toLowerCase().includes(searchTerm) ||
+                    f.description.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            // Apply type/status filter
+            if (currentFilter !== 'all') {
+                if (['working', 'broken', 'maintenance'].includes(currentFilter)) {
+                    filteredFacilities = filteredFacilities.filter(f => f.status === currentFilter);
+                } else {
+                    filteredFacilities = filteredFacilities.filter(f => f.type === currentFilter);
+                }
+            }
+
+            if (filteredFacilities.length === 0) {
+                container.innerHTML = '<div class="card"><p style="text-align: center; color: #6b7280;">沒有找到設施 | No facilities found</p></div>';
+                return;
+            }
+
+            container.innerHTML = filteredFacilities.map(facility => `
+                <div class="facility-item">
+                    <div class="facility-header">
+                        <div>
+                            <div class="facility-title">${facility.name}</div>
+                            <span class="badge badge-${facility.type}">${getTypeEmoji(facility.type)} ${getTypeLabel(facility.type)}</span>
+                        </div>
+                        <span class="facility-status status-${facility.status}">
+                            ${facility.status === 'working' ? '✅ 運作中' : '🚫 故障'}
+                        </span>
+                    </div>
+
+                    <div class="facility-info">
+                        <div class="info-item">📍 ${facility.address}</div>
+                        <div class="info-item">🌐 ${facility.latitude.toFixed(6)}, ${facility.longitude.toFixed(6)}</div>
+                        <div class="info-item">👤 ${facility.submitter || '匿名'}</div>
+                        <div class="info-item">📅 ${new Date(facility.date).toLocaleDateString('zh-HK')}</div>
+                    </div>
+
+                    ${facility.description ? `<p style="margin: 1rem 0; color: #4b5563;">${facility.description}</p>` : ''}
+
+                    <div class="comment-section">
+                        <h4 style="margin-bottom: 1rem;">💬 評論 (${facility.comments.length})</h4>
+
+                        ${facility.comments.map(comment => `
+                            <div class="comment">
+                                <div class="comment-header">
+                                    <span class="comment-author">${comment.author}</span>
+                                    <span class="comment-date">${new Date(comment.date).toLocaleDateString('zh-HK')}</span>
+                                </div>
+                                <p>${comment.text}</p>
+                            </div>
+                        `).join('')}
+
+                        <form onsubmit="addComment(event, ${facility.id})" style="margin-top: 1rem;">
+                            <div class="form-group">
+                                <input type="text" name="author" placeholder="你的名稱 (可選)"
+                                       style="margin-bottom: 0.5rem;">
+                                <textarea name="comment" placeholder="添加評論..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success">發表評論</button>
+                        </form>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getTypeEmoji(type) {
+            const emojis = {
+                elevator: '🛗',
+                ramp: '⬆️',
+                stairs: '🪜',
+                lift: '🚡',
+                skybridge: '🌉'
+            };
+            return emojis[type] || '📍';
+        }
+
+        function getTypeLabel(type) {
+            const labels = {
+                elevator: '電梯',
+                ramp: '斜路',
+                stairs: '樓梯',
+                lift: '升降機',
+                skybridge: '天橋'
+            };
+            return labels[type] || type;
+        }
+
+        function filterByType(type) {
+            currentFilter = type;
+            updateFilterButtons();
+            renderFacilities();
+        }
+
+        function filterByStatus(status) {
+            currentFilter = status;
+            updateFilterButtons();
+            renderFacilities();
+        }
+
+        function updateFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function filterFacilities() {
+            renderFacilities();
+        }
+
+        async function addComment(event, facilityId) {
+            event.preventDefault();
+            const form = event.target;
+            const author = form.author.value || '匿名';
+            const text = form.comment.value;
+
+            const newComment = {
+                author: author,
+                text: text,
+                date: new Date().toISOString()
+            };
+
+            if (firebaseInitialized) {
+                try {
+                    // Find facility in Firebase and update comments
+                    const facility = facilities.find(f => f.id === facilityId);
+                    if (facility) {
+                        const updatedComments = [...(facility.comments || []), newComment];
+                        await db.collection('facilities').doc(facilityId).update({
+                            comments: updatedComments
+                        });
+                        form.reset();
+                    }
+                } catch (error) {
+                    console.error("Error adding comment:", error);
+                    alert("評論提交失敗，請重試 | Failed to submit comment, please try again");
+                }
+            } else {
+                // Demo mode
+                const facility = facilities.find(f => f.id === facilityId);
+                if (facility) {
+                    facility.comments.push(newComment);
+                    renderFacilities();
+                    form.reset();
+                }
+            }
+        }
+
+        // Submit Facility
+        async function submitFacility(event) {
+            event.preventDefault();
+            const form = event.target;
+
+            const newFacility = {
+                name: form.name.value,
+                type: form.type.value,
+                address: form.address.value,
+                longitude: parseFloat(form.longitude.value),
+                latitude: parseFloat(form.latitude.value),
+                status: form.status.value,
+                description: form.description.value,
+                submitter: form.submitter.value || '匿名',
+                date: new Date().toISOString(),
+                comments: []
+            };
+
+            if (firebaseInitialized) {
+                try {
+                    await db.collection('facilities').add(newFacility);
+
+                    // Show success message
+                    document.getElementById('submitSuccess').classList.add('show');
+                    setTimeout(() => {
+                        document.getElementById('submitSuccess').classList.remove('show');
+                    }, 3000);
+
+                    // Reset form
+                    form.reset();
+                } catch (error) {
+                    console.error("Error submitting facility:", error);
+                    alert("設施提交失敗，請重試 | Failed to submit facility, please try again");
+                }
+            } else {
+                // Demo mode
+                newFacility.id = Date.now();
+                facilities.push(newFacility);
+
+                // Show success message
+                document.getElementById('submitSuccess').classList.add('show');
+                setTimeout(() => {
+                    document.getElementById('submitSuccess').classList.remove('show');
+                }, 3000);
+
+                // Reset form
+                form.reset();
+                updateStats();
+            }
+        }
+
+        // Forum
+        function loadForumPosts() {
+            renderForumPosts();
+        }
+
+        function renderForumPosts() {
+            const container = document.getElementById('forumPosts');
+            let filtered = forumPosts;
+
+            if (currentForumFilter !== 'all') {
+                filtered = filtered.filter(post => post.category === currentForumFilter);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="card"><p style="text-align: center; color: #6b7280;">沒有帖子 | No posts found</p></div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(post => `
+                <div class="forum-post">
+                    <div class="post-header">
+                        <div>
+                            <div class="post-title">${post.title}</div>
+                            <div class="post-meta">
+                                <span>👤 ${post.author}</span>
+                                <span>📅 ${new Date(post.date).toLocaleDateString('zh-HK')}</span>
+                                <span class="badge badge-${post.category}">${getCategoryLabel(post.category)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="color: #4b5563; margin: 1rem 0;">${post.content}</p>
+                    <div class="post-stats">
+                        <span class="stat">💬 ${post.replies} 回覆</span>
+                        <span class="stat">👁️ ${post.views} 瀏覽</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryLabel(category) {
+            const labels = {
+                general: '一般討論',
+                question: '問題',
+                suggestion: '建議',
+                report: '報告'
+            };
+            return labels[category] || category;
+        }
+
+        function filterForumByCategory(category) {
+            currentForumFilter = category;
+            updateFilterButtons();
+            renderForumPosts();
+        }
+
+        function showNewPostForm() {
+            document.getElementById('newPostForm').style.display = 'block';
+        }
+
+        function hideNewPostForm() {
+            document.getElementById('newPostForm').style.display = 'none';
+        }
+
+        async function submitForumPost(event) {
+            event.preventDefault();
+            const form = event.target;
+
+            const newPost = {
+                title: form.title.value,
+                category: form.category.value,
+                content: form.content.value,
+                author: form.author.value || '匿名',
+                date: new Date().toISOString(),
+                replies: 0,
+                views: 0
+            };
+
+            if (firebaseInitialized) {
+                try {
+                    await db.collection('forumPosts').add(newPost);
+
+                    hideNewPostForm();
+                    form.reset();
+                } catch (error) {
+                    console.error("Error submitting forum post:", error);
+                    alert("帖子發表失敗，請重試 | Failed to post, please try again");
+                }
+            } else {
+                // Demo mode
+                newPost.id = Date.now();
+                forumPosts.unshift(newPost);
+
+                hideNewPostForm();
+                form.reset();
+                renderForumPosts();
+                updateStats();
+            }
+        }
+
+        // Stats
+        function updateStats() {
+            document.getElementById('totalFacilities').textContent = facilities.length;
+
+            const totalComments = facilities.reduce((sum, f) => sum + f.comments.length, 0);
+            document.getElementById('totalComments').textContent = totalComments;
+
+            document.getElementById('totalPosts').textContent = forumPosts.length;
+        }
+
+        // Initialize
+        updateStats();
+    </script>
+</body>
+</html>  
